@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contacts" data-crumbs="OBJECTS / <b>CONTACTS</b>">
+
+<main id="page">
+  <div class="page-head">
+    <h1>Contacts</h1>
+    <span class="meta">1,284 records · synced 2 min ago</span>
+    <div class="actions">
+      <button class="btn btn-secondary btn-sm">Import</button>
+      <button class="btn btn-primary btn-sm">New contact <kbd style="background:transparent;border-color:rgba(227,214,191,.4);color:var(--chalk)">N</kbd></button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input class="input" style="width:220px" placeholder="Filter contacts…  ( / )">
+    <span class="chip">Stage: Customer <span class="x">✕</span></span>
+    <span class="chip">Owner: S. Patel <span class="x">✕</span></span>
+    <span class="chip add">+ Add filter</span>
+    <span class="spacer"></span>
+    <div class="density-toggle">
+      <button data-density="comfortable" class="on">Comfortable</button>
+      <button data-density="compact">Compact</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="editorial">
+      <thead>
+        <tr>
+          <th>Name</th><th>Company</th><th>Role</th><th>Stage</th>
+          <th>Owner</th><th>Last contact</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar deep">MR</span><span class="name">Meera Raghavan</span></span></td>
+          <td>Svaram Textiles</td><td class="muted">Head of Procurement</td>
+          <td><span class="tag green">Customer</span></td>
+          <td>S. Patel</td><td class="mono">2 days ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar">AK</span><span class="name">Arjun Khanna</span></span></td>
+          <td>Deccan Logistics</td><td class="muted">Operations Director</td>
+          <td><span class="tag">Prospect</span></td>
+          <td>S. Patel</td><td class="mono">5 hours ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar green">LF</span><span class="name">Lucia Ferreira</span></span></td>
+          <td>Porto Ceramics</td><td class="muted">Founder</td>
+          <td><span class="tag green">Customer</span></td>
+          <td>R. Iyer</td><td class="mono">yesterday</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar olive">TN</span><span class="name">Thomas Ng</span></span></td>
+          <td>Harbourline Pte</td><td class="muted">Procurement Lead</td>
+          <td><span class="tag">Prospect</span></td>
+          <td>R. Iyer</td><td class="mono">3 days ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar">PD</span><span class="name">Priya Deshmukh</span></span></td>
+          <td>Kolam Foods</td><td class="muted">CEO</td>
+          <td><span class="tag olive">Lead</span></td>
+          <td>S. Patel</td><td class="mono">1 week ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar deep">HB</span><span class="name">Hakim Benali</span></span></td>
+          <td>Atlas Trading Co</td><td class="muted">Managing Partner</td>
+          <td><span class="tag green">Customer</span></td>
+          <td>N. Rao</td><td class="mono">today, 09:12</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar green">SO</span><span class="name">Sinead O'Brien</span></span></td>
+          <td>Galway Interiors</td><td class="muted">Buyer</td>
+          <td><span class="tag olive">Lead</span></td>
+          <td>N. Rao</td><td class="mono">2 weeks ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+        <tr onclick="location.href='contact.html'">
+          <td><span class="flex"><span class="avatar olive">KT</span><span class="name">Kenji Tanaka</span></span></td>
+          <td>Mori &amp; Sons</td><td class="muted">Import Manager</td>
+          <td><span class="tag">Prospect</span></td>
+          <td>S. Patel</td><td class="mono">4 days ago</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Email</button><button class="btn btn-ghost btn-sm">⋯</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="meta" style="margin-top:16px">Showing 8 of 1,284 · <kbd>J</kbd>/<kbd>K</kbd> to move · <kbd>E</kbd> edit · <kbd>⏎</kbd> open</p>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

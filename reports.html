@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .report { max-width: 760px; margin: 0 auto; }
+  .report h1 { font-size: 32px; letter-spacing: -.5px; }
+  .report .metarow { font-family: var(--mono); font-size: 12px; color: var(--olive); margin: 8px 0 32px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .report p.narrative { font-size: 15px; line-height: 1.7; margin: 20px 0; }
+  .fig { margin: 32px 0; }
+  .fig figcaption { font-family: var(--mono); font-size: 11px; color: var(--olive); margin-top: 8px; }
+  .fig .fig-title { font-size: 13px; font-weight: 600; color: var(--amaranth-deep); margin-bottom: 2px; }
+  .fig .fig-sub { font-size: 12px; color: var(--olive); margin-bottom: 12px; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .fig svg text { font-family: var(--mono); font-size: 11px; fill: var(--olive-ink); }
+  .fig svg .axis text { fill: var(--olive); }
+  .fig svg .grid { stroke: rgba(159,150,121,.18); stroke-width: 1; }
+  .fig svg .bar { transition: opacity var(--t-hover); }
+  .fig svg .bar:hover { opacity: .8; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+  .stat { border-top: 2px solid var(--amaranth); padding-top: 12px; }
+  .stat .n { font-family: var(--serif); font-size: 36px; font-weight: 300; color: var(--amaranth); }
+  .stat .l { font-size: 12px; color: var(--olive); }
+  .stat.up .n::after { content: " ↑"; font-size: 20px; color: var(--brook-ink); }
+  @media (max-width: 700px) { .stat-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="reports" data-crumbs="INSIGHTS / <b>REPORTS</b> / PIPELINE HEALTH — Q3">
+
+<main id="page">
+  <div class="page-head" style="max-width:760px;margin:0 auto 8px">
+    <div style="flex:1"></div>
+    <div class="actions">
+      <button class="btn btn-secondary btn-sm">Share</button>
+      <button class="btn btn-primary btn-sm">Export PDF</button>
+    </div>
+  </div>
+
+  <article class="report">
+    <h1>Pipeline health — Q3 2026</h1>
+    <div class="metarow">
+      <span>GENERATED 06 JUL 2026, 10:14</span>
+      <span>RANGE: 01 APR – 30 JUN</span>
+      <span>FILTERS: ALL OWNERS · PIPELINE "DEFAULT"</span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat up"><div class="n">₹1.42Cr</div><div class="l">Open pipeline value</div></div>
+      <div class="stat up"><div class="n">₹68.4L</div><div class="l">Probability-weighted value</div></div>
+      <div class="stat"><div class="n">31 days</div><div class="l">Median time in stage</div></div>
+    </div>
+
+    <p class="narrative">The quarter closed with a heavier late-stage pipeline than
+    any point this year: two negotiation-stage deals account for ₹26.3L, and both
+    trace to the Svaram and Porto relationships opened at Bharat Tex. Early-stage
+    volume is thinner than Q2 — qualified deals dropped from seven to four — which
+    will surface as a proposal gap in September if prospecting doesn't resume
+    in July.</p>
+
+    <!-- Figure 1: bar — pipeline value by stage. Single measure, one hue. -->
+    <figure class="fig">
+      <div class="fig-title">Open pipeline value by stage</div>
+      <div class="fig-sub">₹ lakh, as of 30 June — all values direct-labeled</div>
+      <svg viewBox="0 0 720 200" role="img" aria-label="Bar chart: Qualified 22.6, Proposal 61.4, Negotiation 26.3 lakh rupees">
+        <line class="grid" x1="140" y1="20"  x2="140" y2="160"/>
+        <!-- bars: thin, 4px rounded data-end, anchored at x=140 -->
+        <text x="130" y="46"  text-anchor="end">Qualified</text>
+        <rect class="bar" x="140" y="32" width="212" height="22" rx="4" fill="#9F9679"><title>Qualified — ₹22.6L (4 deals)</title></rect>
+        <text x="360" y="46" fill="#5c5744">₹22.6L</text>
+
+        <text x="130" y="96"  text-anchor="end">Proposal</text>
+        <rect class="bar" x="140" y="82" width="576" height="22" rx="4" fill="#933B5B"><title>Proposal — ₹61.4L (3 deals)</title></rect>
+        <text x="700" y="76" text-anchor="end" fill="#5c5744">₹61.4L</text>
+
+        <text x="130" y="146" text-anchor="end">Negotiation</text>
+        <rect class="bar" x="140" y="132" width="247" height="22" rx="4" fill="#B5728A"><title>Negotiation — ₹26.3L (2 deals)</title></rect>
+        <text x="395" y="146" fill="#5c5744">₹26.3L</text>
+      </svg>
+      <figcaption>FIG 1 · SOURCE: DEALS, PIPELINE "DEFAULT" · EXCLUDES WON/LOST</figcaption>
+    </figure>
+
+    <p class="narrative">Won revenue continues its climb — June's ₹31.7L is the
+    best month since the workspace opened. The dip in April reflects the
+    two-week factory holiday, not demand.</p>
+
+    <!-- Figure 2: line — won revenue over 6 months. Single series, direct-labeled ends. -->
+    <figure class="fig">
+      <div class="fig-title">Won revenue by month</div>
+      <div class="fig-sub">₹ lakh, January – June 2026</div>
+      <svg viewBox="0 0 720 220" role="img" aria-label="Line chart of won revenue: Jan 12.4, Feb 15.1, Mar 18.9, Apr 11.2, May 24.3, Jun 31.7 lakh rupees">
+        <line class="grid" x1="40" y1="180" x2="700" y2="180"/>
+        <line class="grid" x1="40" y1="110" x2="700" y2="110"/>
+        <line class="grid" x1="40" y1="40"  x2="700" y2="40"/>
+        <g class="axis">
+          <text x="34" y="184" text-anchor="end">0</text>
+          <text x="34" y="114" text-anchor="end">16</text>
+          <text x="34" y="44"  text-anchor="end">32</text>
+          <text x="70"  y="202">JAN</text><text x="190" y="202">FEB</text><text x="310" y="202">MAR</text>
+          <text x="430" y="202">APR</text><text x="550" y="202">MAY</text><text x="670" y="202">JUN</text>
+        </g>
+        <polyline fill="none" stroke="#933B5B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+          points="80,126 200,114 320,97 440,131 560,74 680,41"/>
+        <g fill="#933B5B" stroke="#E3D6BF" stroke-width="2">
+          <circle cx="80" cy="126" r="4"><title>Jan — ₹12.4L</title></circle>
+          <circle cx="200" cy="114" r="4"><title>Feb — ₹15.1L</title></circle>
+          <circle cx="320" cy="97"  r="4"><title>Mar — ₹18.9L</title></circle>
+          <circle cx="440" cy="131" r="4"><title>Apr — ₹11.2L</title></circle>
+          <circle cx="560" cy="74"  r="4"><title>May — ₹24.3L</title></circle>
+          <circle cx="680" cy="41"  r="4"><title>Jun — ₹31.7L</title></circle>
+        </g>
+        <text x="690" y="34" text-anchor="end" fill="#5c5744">₹31.7L</text>
+        <text x="440" y="150" text-anchor="middle" fill="#5c5744">₹11.2L</text>
+      </svg>
+      <figcaption>FIG 2 · SOURCE: DEALS MARKED WON · CASH BASIS</figcaption>
+    </figure>
+
+    <p class="narrative">Recommended actions: reopen prospecting on the trade-fair
+    list (620 contacts untouched since March), and set an automation to flag any
+    deal idle in Proposal for more than 21 days.</p>
+
+    <hr class="rule">
+    <p class="meta">This report exports to PDF exactly as rendered — same fonts, same spacing. · <a href="automations.html">Create the follow-up automation →</a></p>
+  </article>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

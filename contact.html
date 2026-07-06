@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meera Raghavan — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .detail { display: grid; grid-template-columns: 35% 1fr; gap: 32px; align-items: start; }
+  .identity { position: sticky; top: 0; }
+  .identity h1 { font-size: 32px; font-weight: 300; margin: 16px 0 2px; letter-spacing: -.5px; }
+  .channels { display: flex; gap: 8px; margin: 16px 0; }
+  .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px;
+    font-family: var(--mono); font-size: 12px; color: var(--olive);
+    border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;
+  }
+  .meta-grid b { display: block; color: var(--olive-ink); font-weight: 500; margin-top: 2px; }
+  @media (max-width: 900px) { .detail { grid-template-columns: 1fr; } .identity { position: static; } }
+</style>
+</head>
+<body data-page="contacts" data-crumbs="OBJECTS / <b>CONTACTS</b> / MEERA RAGHAVAN">
+
+<main id="page">
+  <div class="detail">
+
+    <!-- LEFT: identity card -->
+    <div class="identity card" style="padding:32px">
+      <span class="avatar lg deep">MR</span>
+      <h1>Meera Raghavan</h1>
+      <div class="muted">Head of Procurement · Svaram Textiles</div>
+      <div class="channels">
+        <button class="icon-btn" title="meera@svaramtextiles.in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></button>
+        <button class="icon-btn" title="+91 98400 22314"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h4l2 5-2.5 1.5a11 11 0 0 0 4 4L15 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2"/></svg></button>
+        <button class="icon-btn" title="linkedin.com/in/meeraraghavan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 11v5m0-8v.01M12 16v-5m0 0c0-1.5 4-1.5 4 0v5"/></svg></button>
+      </div>
+      <div class="meta-grid">
+        <span>CREATED<b>12 Mar 2026</b></span>
+        <span>LAST CONTACT<b>2 days ago</b></span>
+        <span>OWNER<b>S. Patel</b></span>
+        <span>LIFECYCLE STAGE<b style="color:var(--brook-ink)">Customer</b></span>
+        <span style="grid-column:1/-1">TAGS<span style="display:flex;gap:6px;margin-top:6px"><span class="tag">textiles</span><span class="tag green">south-india</span><span class="tag olive">priority</span></span></span>
+      </div>
+    </div>
+
+    <!-- RIGHT: tabs + timeline -->
+    <div>
+      <div class="tabs">
+        <a href="#" class="active" data-tab="timeline">Timeline</a>
+        <a href="#" data-tab="deals">Deals</a>
+        <a href="#" data-tab="tasks">Tasks</a>
+        <a href="#" data-tab="notes">Notes</a>
+        <a href="#" data-tab="files">Files</a>
+        <a href="#" data-tab="custom">Custom</a>
+      </div>
+
+      <div data-pane="timeline">
+        <div class="timeline">
+          <div class="tl-day">Thursday, 2 July</div>
+          <div class="tl-item"><span class="when">14:32</span><span><b>Email received</b> — "Re: Q3 fabric order — revised quantities attached." Meera confirmed the increase to 4,000 units and asked for delivery split across two dates.</span></div>
+          <div class="tl-item"><span class="when">11:05</span><span><b>Deal updated</b> — "Q3 Bulk Order" moved from Proposal to <span class="tag green">Negotiation</span> by S. Patel</span></div>
+          <div class="tl-day">Monday, 29 June</div>
+          <div class="tl-item"><span class="when">16:48</span><span><b>Call logged</b> — 22 min. Pricing discussion; she needs board sign-off above ₹12L. Follow-up scheduled for 6 July.</span></div>
+          <div class="tl-item"><span class="when">09:15</span><span><b>Note added</b> by S. Patel — "Prefers WhatsApp for anything urgent. Never call before 10am."</span></div>
+          <div class="tl-day">Friday, 19 June</div>
+          <div class="tl-item"><span class="when">15:20</span><span><b>Task completed</b> — "Send revised sample swatches" ✓ by R. Iyer</span></div>
+          <div class="tl-item"><span class="when">10:02</span><span><b>WhatsApp thread</b> — 6 messages re: swatch colours. She shortlisted Amaranth &amp; Chalk (naturally).</span></div>
+          <div class="tl-day">Thursday, 12 March</div>
+          <div class="tl-item"><span class="when">11:40</span><span><b>Contact created</b> — imported from trade-fair list "Bharat Tex 2026" by S. Patel</span></div>
+        </div>
+      </div>
+
+      <div data-pane="deals" style="display:none">
+        <table class="editorial">
+          <thead><tr><th>Deal</th><th>Stage</th><th>Value</th><th>Close</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Q3 Bulk Order</td><td><span class="tag green">Negotiation</span></td><td class="mono">₹14,20,000</td><td class="mono">28 Jul 2026</td></tr>
+            <tr><td class="name">Annual Supply Contract</td><td><span class="tag">Proposal</span></td><td class="mono">₹48,00,000</td><td class="mono">30 Sep 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-pane="tasks" style="display:none">
+        <table class="editorial">
+          <thead><tr><th></th><th>Task</th><th>Assignee</th><th>Due</th></tr></thead>
+          <tbody>
+            <tr><td><label class="check"><input type="checkbox"></label></td><td class="name">Follow-up call — board sign-off status</td><td>S. Patel</td><td class="mono">6 Jul</td></tr>
+            <tr><td><label class="check"><input type="checkbox"></label></td><td class="name">Draft split-delivery schedule</td><td>R. Iyer</td><td class="mono">8 Jul</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-pane="notes" style="display:none">
+        <div class="card" style="margin-bottom:12px"><p>"Prefers WhatsApp for anything urgent. Never call before 10am." <span class="meta">— S. Patel, 29 Jun</span></p></div>
+        <div class="card"><p>"Decision maker for orders under ₹12L; above that it goes to the board (meets first Monday of month)." <span class="meta">— R. Iyer, 20 Jun</span></p></div>
+      </div>
+
+      <div data-pane="files" style="display:none">
+        <table class="editorial">
+          <thead><tr><th>File</th><th>Size</th><th>Added</th></tr></thead>
+          <tbody>
+            <tr><td class="name">q3-order-revised.xlsx</td><td class="mono">248 KB</td><td class="mono">2 Jul 2026</td></tr>
+            <tr><td class="name">swatch-catalogue-2026.pdf</td><td class="mono">12.4 MB</td><td class="mono">19 Jun 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-pane="custom" style="display:none">
+        <div class="empty">
+          <h3>No custom fields yet.</h3>
+          <p>Custom fields you define for Contacts appear here. Define one in Settings → Workspace → Objects.</p>
+          <button class="btn btn-secondary">Define a field</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

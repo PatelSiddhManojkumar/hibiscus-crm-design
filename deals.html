@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="deals" data-crumbs="OBJECTS / <b>DEALS</b> / PIPELINE: DEFAULT">
+
+<main id="page">
+  <div class="page-head">
+    <h1>Deals</h1>
+    <span class="meta">pipeline value ₹1.42Cr · weighted ₹68.4L</span>
+    <div class="actions">
+      <div class="density-toggle">
+        <button class="on">Kanban</button>
+        <button>Table</button>
+      </div>
+      <button class="btn btn-primary btn-sm">New deal</button>
+    </div>
+  </div>
+
+  <div class="kanban">
+    <div class="kcol">
+      <div class="kcol-head"><b>Qualified</b><span class="meta">4 · ₹22.6L wtd ₹4.5L</span></div>
+      <div class="kcard"><div class="co">Kolam Foods</div><div class="title">Packaging refresh pilot</div>
+        <div class="foot"><span class="value">₹3,80,000</span><span class="avatar-row"><span class="avatar">SP</span></span></div></div>
+      <div class="kcard"><div class="co">Galway Interiors</div><div class="title">Spring collection order</div>
+        <div class="foot"><span class="value">₹6,10,000</span><span class="avatar-row"><span class="avatar green">NR</span></span></div></div>
+      <div class="kcard"><div class="co">Mori &amp; Sons</div><div class="title">Sample programme</div>
+        <div class="foot"><span class="value">₹1,90,000</span><span class="avatar-row"><span class="avatar">SP</span></span></div></div>
+      <div class="kcard"><div class="co">Harbourline Pte</div><div class="title">Container trial run</div>
+        <div class="foot"><span class="value">₹10,80,000</span><span class="avatar-row"><span class="avatar green">NR</span><span class="avatar olive">RI</span></span></div></div>
+    </div>
+
+    <div class="kcol">
+      <div class="kcol-head"><b>Proposal</b><span class="meta">3 · ₹61.4L wtd ₹24.6L</span></div>
+      <div class="kcard"><div class="co">Svaram Textiles</div><div class="title">Annual supply contract</div>
+        <div class="foot"><span class="value">₹48,00,000</span><span class="avatar-row"><span class="avatar">SP</span><span class="avatar olive">RI</span></span></div></div>
+      <div class="kcard"><div class="co">Atlas Trading Co</div><div class="title">Ramadan season stock</div>
+        <div class="foot"><span class="value">₹8,90,000</span><span class="avatar-row"><span class="avatar green">NR</span></span></div></div>
+      <div class="kcard"><div class="co">Deccan Logistics</div><div class="title">Uniform programme</div>
+        <div class="foot"><span class="value">₹4,50,000</span><span class="avatar-row"><span class="avatar">SP</span></span></div></div>
+    </div>
+
+    <div class="kcol">
+      <div class="kcol-head"><b>Negotiation</b><span class="meta">2 · ₹26.3L wtd ₹18.4L</span></div>
+      <div class="kcard"><div class="co">Svaram Textiles</div><div class="title">Q3 bulk order</div>
+        <div class="foot"><span class="value">₹14,20,000</span><span class="avatar-row"><span class="avatar">SP</span></span></div></div>
+      <div class="kcard"><div class="co">Porto Ceramics</div><div class="title">Retail line extension</div>
+        <div class="foot"><span class="value">₹12,10,000</span><span class="avatar-row"><span class="avatar olive">RI</span></span></div></div>
+    </div>
+
+    <div class="kcol">
+      <div class="kcol-head"><b>Won</b><span class="meta">3 · ₹31.7L this month</span></div>
+      <div class="kcard"><div class="co">Porto Ceramics</div><div class="title">Summer catalogue order</div>
+        <div class="foot"><span class="value">₹9,40,000</span><span class="avatar-row"><span class="avatar olive">RI</span></span></div></div>
+      <div class="kcard"><div class="co">Atlas Trading Co</div><div class="title">Q2 restock</div>
+        <div class="foot"><span class="value">₹15,60,000</span><span class="avatar-row"><span class="avatar green">NR</span></span></div></div>
+      <div class="kcard"><div class="co">Kolam Foods</div><div class="title">Festive packaging</div>
+        <div class="foot"><span class="value">₹6,70,000</span><span class="avatar-row"><span class="avatar">SP</span></span></div></div>
+    </div>
+
+    <div class="kcol">
+      <div class="kcol-head"><b>Lost</b><span class="meta">1 · review monthly</span></div>
+      <div class="kcard" style="opacity:.65"><div class="co">Harbourline Pte</div><div class="title">Express freight add-on</div>
+        <div class="foot"><span class="value">₹2,30,000</span><span class="avatar-row"><span class="avatar green">NR</span></span></div></div>
+    </div>
+  </div>
+
+  <p class="meta" style="margin-top:8px">Drag cards between stages · <kbd>N</kbd> new deal · <kbd>E</kbd> edit selected</p>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

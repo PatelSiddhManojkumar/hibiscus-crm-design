@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 64px 40px; }
+  .wrap > section { margin-bottom: 72px; }
+  .wrap h1 { font-size: 44px; letter-spacing: -1px; margin: 8px 0 8px; }
+  .wrap h2 { font-size: 26px; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border-strong); }
+  .spec { font-family: var(--mono); font-size: 11px; color: var(--olive); margin-top: 6px; }
+  .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .swatch { border-radius: var(--r-card); border: 1px solid var(--border); overflow: hidden; }
+  .swatch .c { height: 88px; }
+  .swatch .i { padding: 10px 12px; background: var(--chalk-2); }
+  .swatch .i b { display: block; font-size: 13px; color: var(--amaranth-deep); }
+  .type-demo > div { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  @media (max-width: 800px) { .swatches { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Hibiscus · Design System</div>
+  <h1>Components &amp; tokens</h1>
+  <p class="muted" style="max-width:560px;margin-bottom:48px">Five colors, two typefaces, one grid. Contrast comes from opacity, never new hues. <a href="index.html">← Back to the landing page</a></p>
+
+  <section>
+    <h2 class="serif">Palette — strict</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="c" style="background:#933B5B"></div><div class="i"><b>Amaranth</b><span class="mono">#933B5B · 8–12%</span></div></div>
+      <div class="swatch"><div class="c" style="background:#B5728A"></div><div class="i"><b>Thulian Pink</b><span class="mono">#B5728A · 4–6%</span></div></div>
+      <div class="swatch"><div class="c" style="background:#AABAAE"></div><div class="i"><b>Brook Green</b><span class="mono">#AABAAE · 3–5%</span></div></div>
+      <div class="swatch"><div class="c" style="background:#E3D6BF"></div><div class="i"><b>Chalk</b><span class="mono">#E3D6BF · 60–65%</span></div></div>
+      <div class="swatch"><div class="c" style="background:#9F9679"></div><div class="i"><b>Pomelo Olive</b><span class="mono">#9F9679 · 15–20%</span></div></div>
+    </div>
+    <p class="spec">FORBIDDEN: PURE BLACK · PURE WHITE · GRADIENTS · NEON · BLUE · PURPLE · #F5F5F5</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Typography</h2>
+    <div class="type-demo">
+      <div><span class="serif" style="font-size:44px;font-weight:300;color:var(--amaranth);letter-spacing:-1.5px">Editorial serif for headlines.</span><div class="spec">FRAUNCES (FALLBACK FOR PP EDITORIAL NEW) · 300 · −1.5PX ABOVE 40PX</div></div>
+      <div><span style="font-size:14px">Neutral sans for every piece of operational UI, table cell, and form field.</span><div class="spec">INTER (FALLBACK FOR SÖHNE) · 400/500/600 · 14PX UI, 13PX CELLS, 12PX META</div></div>
+      <div><span class="mono" style="font-size:13px">2026-07-06 · ₹14,20,000 · hib_live_9f3…c21</span><div class="spec">JETBRAINS MONO — IDS, TIMESTAMPS, NUMERIC DATA ONLY</div></div>
+      <div><span class="eyebrow">Eyebrow labels at 11px, tracking 2.5px</span><div class="spec">SERIF NEVER APPEARS INSIDE DATA-DENSE UI</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="serif">Buttons — five variants</h2>
+    <div class="row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-danger">Destructive</button>
+    </div>
+    <div class="row"><button class="btn btn-primary btn-lg">Large / landing</button><button class="btn btn-primary btn-sm">Small / toolbar</button><a class="link-arrow" href="#">Text link →</a></div>
+    <p class="spec">8PX RADIUS · 120MS EASE-OUT HOVER · PRESS SCALES TO 0.98 · WARNING IS AMARANTH — NEVER A NEW RED</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Inputs &amp; selection</h2>
+    <div class="grid-2" style="max-width:640px">
+      <div class="field"><label>Text input</label><input class="input" placeholder="Placeholder…"></div>
+      <div class="field"><label>Select</label><select class="select"><option>Option one</option></select></div>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <label class="check"><input type="checkbox" checked> Checkbox</label>
+      <label class="check"><input type="radio" name="r" checked> Radio</label>
+      <label class="check"><input type="radio" name="r"> Radio</label>
+      <label class="check"><input type="checkbox" class="toggle" checked> Toggle</label>
+    </div>
+    <p class="spec">6PX RADIUS · FOCUS = AMARANTH BORDER, NO GLOW RING</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Tags &amp; chips</h2>
+    <div class="row">
+      <span class="tag">Tag / thulian</span>
+      <span class="tag green">Tag / brook — success</span>
+      <span class="tag olive">Tag / olive — neutral</span>
+      <span class="chip">Filter chip <span class="x">✕</span></span>
+      <span class="chip add">+ Add filter</span>
+    </div>
+    <p class="spec">TAGS 4PX RADIUS · CHIPS 16PX PILL, BROOK GREEN TINT BACKGROUND</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Cards, avatars, kbd</h2>
+    <div class="row">
+      <div class="card" style="width:260px"><h3 class="serif">Card headline</h3><p class="muted" style="font-size:13px">Flat at rest — shadow appears only on hover. 12px radius, editorial not pillowy.</p></div>
+      <div>
+        <div class="row"><span class="avatar deep">MR</span><span class="avatar">AK</span><span class="avatar green">LF</span><span class="avatar olive">TN</span><span class="avatar lg">SP</span></div>
+        <div class="row" style="margin-top:12px"><kbd>⌘K</kbd><kbd>G</kbd><kbd>C</kbd><kbd>⏎</kbd><kbd>?</kbd></div>
+      </div>
+    </div>
+    <p class="spec">SHADOWS ARE ALWAYS AMARANTH-TINTED RGBA(147,59,91,·) — NEVER GRAY OR BLACK</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Skeletons &amp; empty state</h2>
+    <div class="row">
+      <div style="width:280px;display:flex;flex-direction:column;gap:10px">
+        <div class="skeleton" style="height:16px;width:60%"></div>
+        <div class="skeleton" style="height:12px;width:90%"></div>
+        <div class="skeleton" style="height:12px;width:75%"></div>
+      </div>
+      <div class="card" style="flex:1;min-width:300px">
+        <div class="empty" style="padding:32px">
+          <h3>No deals yet.</h3>
+          <p>Create your first deal, or import a pipeline from CSV. Both take under a minute.</p>
+          <button class="btn btn-primary btn-sm">New deal</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec">NO SPINNERS, EVER — CHALK-TINTED SHIMMER · EMPTY STATES ARE THE ONLY SERIF INSIDE THE APP CHROME</p>
+  </section>
+
+  <section>
+    <h2 class="serif">Motion budget</h2>
+    <table class="editorial" style="max-width:560px">
+      <thead><tr><th>Interaction</th><th>Duration</th><th>Easing</th></tr></thead>
+      <tbody>
+        <tr><td>Hover states</td><td class="mono">120ms</td><td class="mono">ease-out</td></tr>
+        <tr><td>Button press</td><td class="mono">100ms</td><td class="mono">ease-in-out</td></tr>
+        <tr><td>Modal open/close</td><td class="mono">200ms</td><td class="mono">ease-out · scale .98→1</td></tr>
+        <tr><td>Drawer slide</td><td class="mono">240ms</td><td class="mono">ease-out</td></tr>
+        <tr><td>Toast</td><td class="mono">180ms</td><td class="mono">ease-out, from bottom</td></tr>
+        <tr><td>Row expand</td><td class="mono">160ms</td><td class="mono">ease-out</td></tr>
+      </tbody>
+    </table>
+    <p class="spec">FORBIDDEN: SPRING/BOUNCE · ANYTHING &gt;300MS IN OPERATIONAL UI · SCROLL-JACKING · INFINITE DECORATION</p>
+  </section>
+
+</div>
+</body>
+</html>

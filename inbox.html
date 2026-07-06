@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .split { display: grid; grid-template-columns: 360px 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; height: calc(100vh - 200px); }
+  .list { border-right: 1px solid var(--border); overflow-y: auto; background: var(--chalk-2); }
+  .msg { padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background var(--t-hover); }
+  .msg:hover { background: var(--hover-tint); }
+  .msg.sel { background: var(--active-tint); border-left: 2px solid var(--amaranth); padding-left: 14px; }
+  .msg .top { display: flex; gap: 8px; align-items: baseline; }
+  .msg .who { font-weight: 500; color: var(--amaranth-deep); font-size: 13.5px; }
+  .msg .when { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--olive); }
+  .msg .subj { font-size: 13px; margin: 2px 0; }
+  .msg .prev { font-size: 12px; color: var(--olive); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msg.unread .subj { font-weight: 600; color: var(--amaranth-deep); }
+  .reader { padding: 32px; overflow-y: auto; background: var(--chalk); }
+  .reader h2 { font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+  .reader .from { display: flex; align-items: center; gap: 10px; margin: 16px 0 24px; }
+  .reader .body p { font-size: 14.5px; line-height: 1.7; margin-bottom: 16px; max-width: 640px; }
+  .channel { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; height: auto; } .reader { display: none; } }
+</style>
+</head>
+<body data-page="inbox" data-crumbs="WORK / <b>INBOX</b>">
+
+<main id="page">
+  <div class="page-head">
+    <h1>Inbox</h1>
+    <span class="meta">12 unread · all channels</span>
+    <div class="actions">
+      <span class="chip">Channel: All <span class="x">▾</span></span>
+      <button class="btn btn-primary btn-sm">Compose</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="list">
+      <div class="msg sel unread">
+        <div class="top"><span class="who">Meera Raghavan</span><span class="tag channel">EMAIL</span><span class="when">14:32</span></div>
+        <div class="subj">Re: Q3 fabric order — revised quantities</div>
+        <div class="prev">Confirming the increase to 4,000 units. Can we split delivery…</div>
+      </div>
+      <div class="msg unread">
+        <div class="top"><span class="who">Hakim Benali</span><span class="tag channel green">WHATSAPP</span><span class="when">11:20</span></div>
+        <div class="subj">Stock query — Amaranth line</div>
+        <div class="prev">Salaam! Do you have the 40-count in stock for August?</div>
+      </div>
+      <div class="msg unread">
+        <div class="top"><span class="who">Lucia Ferreira</span><span class="tag channel">EMAIL</span><span class="when">09:47</span></div>
+        <div class="subj">Retail line — final artwork approval</div>
+        <div class="prev">The board approved option B. Attached the signed…</div>
+      </div>
+      <div class="msg">
+        <div class="top"><span class="who">Arjun Khanna</span><span class="tag channel olive">CALL</span><span class="when">yesterday</span></div>
+        <div class="subj">Missed call · 16:05 — voicemail (0:42)</div>
+        <div class="prev">"Hi, calling about the uniform programme quote…"</div>
+      </div>
+      <div class="msg">
+        <div class="top"><span class="who">Thomas Ng</span><span class="tag channel">EMAIL</span><span class="when">yesterday</span></div>
+        <div class="subj">Container trial — insurance docs</div>
+        <div class="prev">Please find the marine insurance certificate…</div>
+      </div>
+      <div class="msg">
+        <div class="top"><span class="who">Priya Deshmukh</span><span class="tag channel green">WHATSAPP</span><span class="when">Mon</span></div>
+        <div class="subj">Festive packaging timeline</div>
+        <div class="prev">When would we need to lock designs for Diwali delivery?</div>
+      </div>
+    </div>
+
+    <div class="reader">
+      <h2 class="serif">Re: Q3 fabric order — revised quantities</h2>
+      <span class="meta">THREAD · 6 MESSAGES · LINKED TO DEAL "Q3 BULK ORDER"</span>
+      <div class="from">
+        <span class="avatar deep">MR</span>
+        <div>
+          <b style="font-size:13.5px;color:var(--amaranth-deep)">Meera Raghavan</b> <span class="meta">&lt;meera@svaramtextiles.in&gt;</span><br>
+          <span class="meta">TO: S. PATEL · 2 JUL 2026, 14:32</span>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-secondary btn-sm">Reply</button>
+          <button class="btn btn-ghost btn-sm">Open contact →</button>
+        </div>
+      </div>
+      <div class="body">
+        <p>Hi Siddh,</p>
+        <p>Confirming the increase to 4,000 units for the Q3 order. Given our
+        warehouse constraints, can we split delivery across two dates — 60% by
+        10 August and the balance by 5 September?</p>
+        <p>Revised quantities attached. If the split works, send the updated
+        proforma and I'll start the sign-off internally this week.</p>
+        <p>Best,<br>Meera</p>
+        <div class="chip" style="margin-top:8px">📎 q3-order-revised.xlsx · 248 KB</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

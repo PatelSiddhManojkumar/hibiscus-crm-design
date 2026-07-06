@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibiscus — The CRM for people who already tried the others</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* Nav */
+  .lnav { display: flex; align-items: center; gap: 32px; padding: 24px 0; }
+  .lnav .logo { font-family: var(--serif); font-size: 22px; color: var(--amaranth); font-weight: 400; }
+  .lnav a:not(.logo):not(.btn) { font-size: 13.5px; color: var(--olive-ink); }
+  .lnav a:hover { color: var(--amaranth); }
+  .lnav .right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+
+  /* Hero */
+  .hero { min-height: calc(100vh - 80px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 80px; }
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 80px); font-weight: 300;
+    letter-spacing: -1.5px; line-height: 1.05; margin: 24px 0;
+    max-width: 900px;
+  }
+  .hero .sub { font-size: 18px; line-height: 1.6; color: var(--olive-ink); max-width: 620px; }
+  .hero .metarow {
+    font-family: var(--mono); font-size: 13px; color: var(--olive);
+    margin: 28px 0 36px; display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .hero .metarow span:not(:last-child)::after { content: "·"; margin-left: 12px; opacity: .6; }
+  .hero .ctas { display: flex; align-items: center; gap: 28px; }
+  .hero .install { font-size: 13px; font-style: italic; color: var(--olive); margin-top: 20px; }
+  .hero .install code { font-family: var(--mono); font-style: normal; font-size: 12px; background: var(--chalk-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+
+  /* Proof strip */
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); }
+  .proof > div { padding: 40px 32px; }
+  .proof > div + div { border-left: 1px solid var(--border); }
+  .proof .num { font-family: var(--serif); font-size: 48px; font-weight: 300; color: var(--amaranth); letter-spacing: -0.5px; }
+  .proof .sub { font-size: 12px; color: var(--olive); margin-top: 6px; max-width: 220px; }
+
+  /* Sections */
+  section.band { padding: 112px 0; }
+  section.band.dark { background: var(--chalk-2); }
+  .sec-head h2 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -1px; margin: 16px 0 12px; }
+  .sec-head .sub { font-size: 17px; color: var(--olive); max-width: 560px; }
+
+  /* Modules */
+  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .module { background: var(--chalk); border: 1px solid var(--border); border-radius: var(--r-card); padding: 28px; transition: box-shadow var(--t-hover), transform var(--t-hover); }
+  .module:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .module svg { width: 24px; height: 24px; color: var(--amaranth); margin-bottom: 16px; }
+  .module h3 { font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+  .module p { font-size: 14px; color: var(--olive); margin-bottom: 14px; min-height: 63px; }
+
+  /* Featured screenshot */
+  .shot {
+    margin-top: 48px; border: 1px solid rgba(159,150,121,.3); border-radius: var(--r-card);
+    box-shadow: var(--shadow-elev); overflow: hidden; background: var(--chalk-2);
+  }
+  .shot img, .shot iframe { display: block; width: 100%; }
+  .callouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+  .callout { font-family: var(--mono); font-size: 12px; color: var(--olive); line-height: 1.6; }
+  .callout b { display: block; color: var(--amaranth); font-weight: 500; margin-bottom: 4px; }
+  .callout b::before { content: "— "; }
+
+  /* Mock mini contact view inside the shot frame */
+  .mini { display: flex; min-height: 420px; font-size: 13px; }
+  .mini .mside { width: 30%; border-right: 1px solid var(--border); padding: 32px; }
+  .mini .mmain { flex: 1; padding: 32px; background: var(--chalk); }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; max-width: 860px; }
+  .plan { background: var(--chalk); border: 1px solid var(--border); border-radius: var(--r-card); padding: 36px; }
+  .plan .eyebrow { letter-spacing: 2px; }
+  .plan .price { font-family: var(--serif); font-size: 48px; font-weight: 300; color: var(--amaranth); margin: 16px 0 8px; }
+  .plan p { color: var(--olive); font-size: 14px; margin-bottom: 24px; }
+  .pricing-note { margin-top: 40px; max-width: 860px; }
+  .pricing-note p { font-style: italic; font-size: 14px; color: var(--olive); margin-top: 20px; }
+
+  /* Final call */
+  .final { background: var(--amaranth); color: var(--chalk); text-align: center; padding: 140px 40px; }
+  .final h2 { color: var(--chalk); font-size: clamp(44px, 6vw, 72px); font-weight: 300; letter-spacing: -1.5px; margin-bottom: 40px; }
+  .final .btn { background: var(--chalk); color: var(--amaranth); padding: 16px 40px; font-size: 16px; }
+  .final .btn:hover { background: var(--chalk-2); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .final .made { font-family: var(--mono); font-size: 12px; font-style: italic; color: rgba(227,214,191,.6); margin-top: 32px; }
+
+  footer { padding: 32px 0; display: flex; gap: 24px; font-size: 13px; color: var(--olive); }
+  footer .logo { font-family: var(--serif); color: var(--amaranth); }
+  footer .right { margin-left: auto; display: flex; gap: 20px; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    .lnav a:not(.logo):not(.btn) { display: none; }
+    .proof { grid-template-columns: 1fr; }
+    .proof > div + div { border-left: none; border-top: 1px solid var(--border); }
+    .modules, .callouts { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    section.band { padding: 64px 0; }
+    .mini .mside { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="lnav">
+    <a class="logo" href="index.html">Hibiscus</a>
+    <a href="#modules">Modules</a>
+    <a href="#product">Product</a>
+    <a href="#pricing">Pricing</a>
+    <a href="components.html">Design system</a>
+    <div class="right">
+      <a href="login.html">Sign in</a>
+      <a class="btn btn-primary" href="login.html">Start free</a>
+    </div>
+  </nav>
+
+  <!-- 01 · HERO -->
+  <header class="hero">
+    <div class="eyebrow">Hibiscus · Customer Relationship Operating System</div>
+    <h1>The CRM for people who<br>already tried the others.</h1>
+    <p class="sub">Contacts. Deals. Communications. Tasks. All in one place that
+    respects your time and your intelligence. No onboarding walkthrough will
+    insult you here.</p>
+    <div class="metarow">
+      <span>SELF-HOSTED OR CLOUD</span>
+      <span>NO PER-SEAT PRICING SCARE TACTICS</span>
+      <span>SHIP IN AN AFTERNOON</span>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="login.html">Start free</a>
+      <a class="link-arrow" href="app.html">See it in action →</a>
+    </div>
+    <p class="install">Or install locally: <code>pip install hibiscus-cli</code> — takes two minutes.</p>
+  </header>
+</div>
+
+<!-- 02 · PROOF STRIP -->
+<div class="wrap">
+  <div class="proof">
+    <div>
+      <div class="num">4,200+</div>
+      <div class="sub">Contacts managed daily across active workspaces</div>
+    </div>
+    <div>
+      <div class="num">0.4s</div>
+      <div class="sub">Median response time on the contacts table, even at 10K rows</div>
+    </div>
+    <div>
+      <div class="num">3 min</div>
+      <div class="sub">From clone to running workspace, self-hosted</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 · MODULES -->
+<section class="band dark" id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">01 · Modules</div>
+      <h2>Six modules. Zero fluff.</h2>
+    </div>
+    <div class="modules">
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+        <h3 class="serif">Contacts</h3>
+        <p>Rich contact records with custom fields, merge duplicates, full activity timeline.</p>
+        <a class="link-arrow" href="app.html">See the module →</a>
+      </div>
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>
+        <h3 class="serif">Deals</h3>
+        <p>Kanban and table views, forecast rollups, probability-weighted pipeline value.</p>
+        <a class="link-arrow" href="deals.html">See the module →</a>
+      </div>
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        <h3 class="serif">Communications</h3>
+        <p>Email, calls, WhatsApp threads, unified inbox per contact.</p>
+        <a class="link-arrow" href="inbox.html">See the module →</a>
+      </div>
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 12 4 4L19 6"/><path d="M3 20h18"/></svg>
+        <h3 class="serif">Tasks</h3>
+        <p>Assignable, dependent, recurring. With actual keyboard shortcuts.</p>
+        <a class="link-arrow" href="tasks.html">See the module →</a>
+      </div>
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 14 4-5 3 3 5-7"/></svg>
+        <h3 class="serif">Reports</h3>
+        <p>Not "dashboards" — reports. Editorial layouts. Exportable to PDF that looks like it came from a real designer.</p>
+        <a class="link-arrow" href="reports.html">See the module →</a>
+      </div>
+      <div class="module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-5.5-2 2m-7 7-2 2m11 0-2-2m-7-7-2-2"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3 class="serif">Automations</h3>
+        <p>If-this-then-that but with actual scripting support if you want it.</p>
+        <a class="link-arrow" href="automations.html">See the module →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · FEATURED VIEW -->
+<section class="band" id="product">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">02 · In the product</div>
+      <h2>This is what a contact record looks like.</h2>
+      <p class="sub">Not a database row masquerading as a page.</p>
+    </div>
+
+    <div class="shot">
+      <div class="mini">
+        <div class="mside">
+          <div class="avatar lg deep">MR</div>
+          <div class="serif" style="font-size:28px;color:var(--amaranth);margin:16px 0 4px;font-weight:300">Meera Raghavan</div>
+          <div class="muted" style="margin-bottom:16px">Head of Procurement · Svaram Textiles</div>
+          <div class="meta" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--border);padding-top:16px">
+            <span>CREATED<br><b style="color:var(--olive-ink)">12 Mar 2026</b></span>
+            <span>LAST CONTACT<br><b style="color:var(--olive-ink)">2 days ago</b></span>
+            <span>OWNER<br><b style="color:var(--olive-ink)">S. Patel</b></span>
+            <span>STAGE<br><b style="color:var(--brook-ink)">Customer</b></span>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:6px"><span class="tag">textiles</span><span class="tag green">south-india</span><span class="tag olive">priority</span></div>
+        </div>
+        <div class="mmain">
+          <div class="tabs" style="margin-bottom:20px">
+            <a class="active">Timeline</a><a>Deals</a><a>Tasks</a><a>Notes</a><a>Files</a><a>Custom</a>
+          </div>
+          <div class="timeline">
+            <div class="tl-day">Thursday, 2 July</div>
+            <div class="tl-item"><span class="when">14:32</span><span><b>Email received</b> — "Re: Q3 fabric order — revised quantities attached"</span></div>
+            <div class="tl-item"><span class="when">11:05</span><span><b>Deal updated</b> — "Q3 Bulk Order" moved to <span class="tag green">Negotiation</span></span></div>
+            <div class="tl-day">Monday, 29 June</div>
+            <div class="tl-item"><span class="when">16:48</span><span><b>Call logged</b> — 22 min, pricing discussion, follow-up scheduled</span></div>
+            <div class="tl-item"><span class="when">09:15</span><span><b>Note added</b> by S. Patel — "Prefers WhatsApp for anything urgent."</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callouts">
+      <div class="callout"><b>identity card</b>Everything you need before a call, in one glance. No clicking into sub-pages.</div>
+      <div class="callout"><b>editorial timeline</b>Activity flows like a well-typeset journal, grouped by day. Not a wall of cards.</div>
+      <div class="callout"><b>six tabs</b>Timeline, deals, tasks, notes, files, custom fields — all one keystroke apart.</div>
+      <div class="callout"><b>monospace meta</b>Dates, owners, stages set in JetBrains Mono. Data looks like data.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · PRICING -->
+<section class="band dark" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">03 · Pricing</div>
+      <h2>Two plans. No enterprise-tier games.</h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="eyebrow">Self-hosted</div>
+        <div class="price">Free</div>
+        <p>Full source, install anywhere, unlimited users, community support.</p>
+        <a class="btn btn-secondary" href="#">Get the source</a>
+      </div>
+      <div class="plan">
+        <div class="eyebrow">Hosted</div>
+        <div class="price">₹499 <span style="font-size:16px;font-family:var(--sans);color:var(--olive)">/ month</span></div>
+        <p>We run it for you. Unlimited users. Nightly backups. Email support.</p>
+        <a class="btn btn-primary" href="login.html">Start free trial</a>
+      </div>
+    </div>
+    <div class="pricing-note">
+      <hr class="rule">
+      <p>There is no "per-seat" or "per-contact" pricing. If you need enterprise
+      support, email us. We'll figure it out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · FINAL CALL -->
+<section class="final">
+  <h2 class="serif">A CRM you'll actually use.</h2>
+  <a class="btn" href="login.html">Start free</a>
+  <div class="made">Built in India. Runs anywhere. Made for operators.</div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span class="logo">Hibiscus</span>
+    <span>© 2026</span>
+    <div class="right">
+      <a href="components.html">Design system</a>
+      <a href="app.html">Product tour</a>
+      <a href="#">Docs</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

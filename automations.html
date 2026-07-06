@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .builder { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
+  .auto-list .card { padding: 16px; margin-bottom: 10px; cursor: pointer; }
+  .auto-list .card.sel { border-color: var(--amaranth); }
+  .auto-list .card b { font-size: 14px; font-weight: 500; color: var(--amaranth-deep); display: block; }
+  .auto-list .card .meta { display: block; margin-top: 4px; }
+  .step { background: var(--chalk-2); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px 24px; position: relative; }
+  .step + .connector { width: 1px; height: 28px; background: var(--border-strong); margin: 0 auto; position: relative; }
+  .connector::after { content: "▾"; position: absolute; left: -5px; bottom: -6px; color: var(--olive); font-size: 11px; }
+  .step .kind { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--olive); }
+  .step .what { font-size: 15px; font-weight: 500; color: var(--amaranth-deep); margin: 4px 0; }
+  .step .config { font-family: var(--mono); font-size: 12px; color: var(--olive); }
+  .step.trigger { border-left: 3px solid var(--amaranth); }
+  .step.condition { border-left: 3px solid var(--olive); }
+  .step.action { border-left: 3px solid var(--brook); }
+  .code { font-family: var(--mono); font-size: 12px; background: rgba(159,150,121,.12); border: 1px solid var(--border); border-radius: var(--r-input); padding: 12px 14px; margin-top: 10px; line-height: 1.7; color: var(--olive-ink); overflow-x: auto; }
+  .code .kw { color: var(--amaranth); }
+  @media (max-width: 900px) { .builder { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="automations" data-crumbs="INSIGHTS / <b>AUTOMATIONS</b> / STALE PROPOSAL FLAG">
+
+<main id="page">
+  <div class="page-head">
+    <h1>Automations</h1>
+    <span class="meta">4 active · 212 runs this month · 0 failures</span>
+    <div class="actions"><button class="btn btn-primary btn-sm">New automation</button></div>
+  </div>
+
+  <div class="builder">
+    <div class="auto-list">
+      <div class="card sel"><b>Stale proposal flag</b><span class="meta">ACTIVE · RAN 14× THIS WEEK</span></div>
+      <div class="card"><b>Welcome sequence — new leads</b><span class="meta">ACTIVE · RAN 31× THIS WEEK</span></div>
+      <div class="card"><b>Deal won → invoice task</b><span class="meta">ACTIVE · RAN 3× THIS WEEK</span></div>
+      <div class="card"><b>Weekly pipeline digest</b><span class="meta">ACTIVE · MONDAYS 08:00</span></div>
+      <div class="card" style="opacity:.6"><b>Trade-fair import dedupe</b><span class="meta">PAUSED</span></div>
+    </div>
+
+    <div>
+      <div class="flex" style="margin-bottom:16px">
+        <h2 class="serif" style="font-size:22px;font-weight:400">Stale proposal flag</h2>
+        <span class="tag green">ACTIVE</span>
+        <span style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm">Run history</button>
+          <label class="check"><input type="checkbox" class="toggle" checked></label>
+        </span>
+      </div>
+
+      <div class="step trigger">
+        <div class="kind">Trigger</div>
+        <div class="what">Every day at 07:00</div>
+        <div class="config">SCHEDULE: CRON 0 7 * * * · TIMEZONE: ASIA/KOLKATA</div>
+      </div>
+      <div class="connector"></div>
+      <div class="step condition">
+        <div class="kind">Condition</div>
+        <div class="what">Deal in "Proposal" longer than 21 days</div>
+        <div class="config">deal.stage == "proposal" AND deal.stage_age_days &gt; 21</div>
+      </div>
+      <div class="connector"></div>
+      <div class="step action">
+        <div class="kind">Action</div>
+        <div class="what">Create task for deal owner + tag the deal</div>
+        <div class="config">TASK: "Revive or close: {deal.name}" · DUE +2D · TAG: "stale"</div>
+      </div>
+      <div class="connector"></div>
+      <div class="step action">
+        <div class="kind">Action · Script (optional)</div>
+        <div class="what">Post summary to workspace channel</div>
+        <div class="code"><span class="kw">export default async function</span> (ctx) {<br>
+        &nbsp;&nbsp;<span class="kw">const</span> stale = ctx.matches.map(d =&gt; `${d.name} — ₹${d.value_lakh}L`);<br>
+        &nbsp;&nbsp;<span class="kw">await</span> ctx.notify(<span style="color:var(--brook-ink)">"#sales"</span>, `Stale proposals:\n${stale.join(<span style="color:var(--brook-ink)">"\n"</span>)}`);<br>
+        }</div>
+      </div>
+
+      <p class="meta" style="margin-top:20px">If-this-then-that, but with actual scripting support when you want it. Scripts run sandboxed with a 10s budget.</p>
+    </div>
+  </div>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

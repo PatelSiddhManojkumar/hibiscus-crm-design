@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .settings { max-width: 720px; }
+  .settings section { margin-bottom: 48px; }
+  .settings h2 { font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+  .settings .sub { color: var(--olive); font-size: 13px; margin-bottom: 20px; }
+  .srow { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .srow .lbl b { display: block; font-size: 14px; font-weight: 500; color: var(--amaranth-deep); }
+  .srow .lbl span { font-size: 12.5px; color: var(--olive); }
+  .srow .ctl { margin-left: auto; }
+</style>
+</head>
+<body data-page="settings" data-crumbs="SETTINGS / <b>WORKSPACE</b>">
+
+<main id="page">
+  <div class="page-head"><h1>Settings</h1></div>
+
+  <div class="tabs">
+    <a href="#" class="active" data-tab="ws">Workspace</a>
+    <a href="#" data-tab="members">Members</a>
+    <a href="#" data-tab="integrations">Integrations</a>
+  </div>
+
+  <div class="settings">
+
+    <div data-pane="ws">
+      <section>
+        <h2 class="serif">Identity</h2>
+        <div class="sub">How this workspace appears to members and on exports.</div>
+        <div class="grid-2">
+          <div class="field"><label>Workspace name</label><input class="input" value="Svaram Workspace"></div>
+          <div class="field"><label>Subdomain</label><input class="input" value="svaram" style="font-family:var(--mono)"></div>
+          <div class="field"><label>Currency</label><select class="select"><option>INR ₹ (lakh/crore grouping)</option><option>USD $</option></select></div>
+          <div class="field"><label>Timezone</label><select class="select"><option>Asia/Kolkata (IST)</option></select></div>
+        </div>
+      </section>
+      <section>
+        <h2 class="serif">Preferences</h2>
+        <div class="sub">Defaults for every member; each member can override per view.</div>
+        <div class="srow"><div class="lbl"><b>Default table density</b><span>Comfortable · 12px vertical padding</span></div>
+          <div class="ctl density-toggle"><button class="on">Comfortable</button><button>Compact</button><button>Spacious</button></div></div>
+        <div class="srow"><div class="lbl"><b>Probability-weighted pipeline</b><span>Show weighted values in deal column headers</span></div>
+          <div class="ctl"><input type="checkbox" class="toggle" checked></div></div>
+        <div class="srow"><div class="lbl"><b>Keyboard shortcut hints</b><span>Show kbd hints in menus and footers</span></div>
+          <div class="ctl"><input type="checkbox" class="toggle" checked></div></div>
+        <div class="srow"><div class="lbl"><b>Danger zone — export &amp; delete workspace</b><span>Exports everything as CSV + JSON before deletion</span></div>
+          <div class="ctl"><button class="btn btn-danger btn-sm">Export &amp; delete…</button></div></div>
+      </section>
+    </div>
+
+    <div data-pane="members" style="display:none">
+      <section>
+        <h2 class="serif">Members</h2>
+        <div class="sub">Unlimited seats. Roles gate destructive actions, not features.</div>
+        <table class="editorial">
+          <thead><tr><th>Member</th><th>Email</th><th>Role</th><th>Last active</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="flex"><span class="avatar">SP</span><span class="name">S. Patel</span></span></td><td class="mono">siddh@svaram.in</td><td><span class="tag">Admin</span></td><td class="mono">now</td><td></td></tr>
+            <tr><td><span class="flex"><span class="avatar olive">RI</span><span class="name">R. Iyer</span></span></td><td class="mono">ravi@svaram.in</td><td><span class="tag olive">Operator</span></td><td class="mono">2h ago</td><td class="row-actions"><button class="btn btn-ghost btn-sm">⋯</button></td></tr>
+            <tr><td><span class="flex"><span class="avatar green">NR</span><span class="name">N. Rao</span></span></td><td class="mono">nisha@svaram.in</td><td><span class="tag olive">Operator</span></td><td class="mono">yesterday</td><td class="row-actions"><button class="btn btn-ghost btn-sm">⋯</button></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px"><button class="btn btn-secondary btn-sm">Invite member</button></div>
+      </section>
+    </div>
+
+    <div data-pane="integrations" style="display:none">
+      <section>
+        <h2 class="serif">Integrations</h2>
+        <div class="sub">Connect channels and tools. API keys are shown once, stored hashed.</div>
+        <div class="srow"><div class="lbl"><b>Email (IMAP/SMTP)</b><span>sales@svaram.in — syncing, last poll 14:32</span></div><div class="ctl"><span class="tag green">CONNECTED</span></div></div>
+        <div class="srow"><div class="lbl"><b>WhatsApp Business</b><span>+91 98400 · via Cloud API</span></div><div class="ctl"><span class="tag green">CONNECTED</span></div></div>
+        <div class="srow"><div class="lbl"><b>Telephony</b><span>Log calls and voicemails against contacts</span></div><div class="ctl"><button class="btn btn-secondary btn-sm">Connect</button></div></div>
+        <div class="srow"><div class="lbl"><b>API access</b><span class="mono">key: hib_live_9f3…c21 · created 12 Mar 2026</span></div><div class="ctl"><button class="btn btn-secondary btn-sm">Rotate key</button></div></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

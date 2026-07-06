@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks — Hibiscus</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tgroup { margin-bottom: 32px; }
+  .tgroup h2 { font-size: 18px; font-weight: 400; margin-bottom: 4px; }
+  .tgroup h2 .meta { font-family: var(--mono); font-size: 11px; margin-left: 8px; }
+  .task-row td:first-child { width: 32px; }
+  .dep { font-family: var(--mono); font-size: 10px; color: var(--olive); border: 1px dashed var(--border-strong); border-radius: 4px; padding: 0 5px; }
+  .due-late { color: var(--amaranth); font-weight: 500; }
+</style>
+</head>
+<body data-page="tasks" data-crumbs="OBJECTS / <b>TASKS</b> / ASSIGNED TO ME">
+
+<main id="page">
+  <div class="page-head">
+    <h1>Tasks</h1>
+    <span class="meta">5 due today · 2 overdue</span>
+    <div class="actions">
+      <span class="chip">Assignee: Me <span class="x">✕</span></span>
+      <span class="chip add">+ Add filter</span>
+      <button class="btn btn-primary btn-sm">New task</button>
+    </div>
+  </div>
+
+  <div class="tgroup">
+    <h2 class="serif">Overdue<span class="meta">2 TASKS</span></h2>
+    <table class="editorial">
+      <tbody>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Send updated proforma — split delivery</td>
+          <td><a href="contact.html">Meera Raghavan</a></td>
+          <td><span class="tag">Q3 Bulk Order</span></td>
+          <td class="mono due-late">due 4 Jul</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Return Arjun's voicemail re: uniforms</td>
+          <td><a href="contact.html">Arjun Khanna</a></td>
+          <td><span class="tag olive">Uniform programme</span></td>
+          <td class="mono due-late">due 5 Jul</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tgroup">
+    <h2 class="serif">Today<span class="meta">3 TASKS · SUNDAY, 6 JULY</span></h2>
+    <table class="editorial">
+      <tbody>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Follow-up call — board sign-off status</td>
+          <td><a href="contact.html">Meera Raghavan</a></td>
+          <td><span class="tag green">Negotiation</span></td>
+          <td class="mono">today 15:00</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Draft split-delivery schedule <span class="dep">BLOCKED BY: PROFORMA</span></td>
+          <td><a href="contact.html">R. Iyer</a></td>
+          <td><span class="tag">Q3 Bulk Order</span></td>
+          <td class="mono">today</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox" checked></label></td>
+          <td class="name" style="text-decoration:line-through;opacity:.55">Weekly pipeline review <span class="dep">RECURS: MONDAYS</span></td>
+          <td class="muted">—</td>
+          <td></td>
+          <td class="mono">today 09:00</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tgroup">
+    <h2 class="serif">This week<span class="meta">4 TASKS</span></h2>
+    <table class="editorial">
+      <tbody>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Prepare Porto Ceramics contract redlines</td>
+          <td><a href="contact.html">Lucia Ferreira</a></td>
+          <td><span class="tag green">Negotiation</span></td>
+          <td class="mono">8 Jul</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+        <tr class="task-row">
+          <td><label class="check"><input type="checkbox"></label></td>
+          <td class="name">Reopen Bharat Tex prospect list — first 50</td>
+          <td class="muted">—</td>
+          <td><span class="tag olive">Prospecting</span></td>
+          <td class="mono">10 Jul</td>
+          <td class="row-actions"><button class="btn btn-ghost btn-sm">Snooze</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="meta"><kbd>X</kbd> complete · <kbd>S</kbd> snooze · <kbd>N</kbd> new · tasks support dependencies and recurrence</p>
+</main>
+
+<script src="shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
